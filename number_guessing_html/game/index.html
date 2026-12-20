@@ -1,100 +1,50 @@
- 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="data:,">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#ff3333">
-
     <title>Number Guessing Game</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <!-- LOGIN SCREEN -->
 <div class="login-container" id="loginContainer">
-
     <h1>🎯 Number Guessing Game</h1>
-
     <h2>Welcome!</h2>
-
     <p>Enter your username to continue.</p>
-
-    <input
-        type="text"
-        id="usernameInput"
-        placeholder="Enter your username"
-        maxlength="30"
-    >
-
-    <button id="registerButton">
-        Register & Play
-    </button>
-
+    <input type="text" id="usernameInput" placeholder="Enter your username" maxlength="30">
+    <button id="registerButton">Register & Play</button>
     <p id="loginMessage"></p>
-
 </div>
-
-    <div class="game-container" id="gameContainer" hidden>
-
-        <h1>🎯 Number Guessing Game</h1>
-
-        <p>Guess the secret number!</p>
-
-        <h3>Select Difficulty</h3>
-
-        <select id="difficulty">
-            <option value="easy">Easy (1-10)</option>
-            <option value="medium">Medium (1-50)</option>
-            <option value="hard">Hard (1-100)</option>
-        </select>
-
-        <br><br>
-
-        <input
-            type="number"
-            id="guessInput"
-            placeholder="Enter your guess"
-        >
-
-        <button id="guessButton">
-            Submit Guess
-        </button>
-
-        <button id="restartButton" hidden>
-            Play Again
-          </button>
-
-        <p id="message">Good luck!</p>
-
-        <p>
-            Attempts: <span id="attempts">0</span>
-        </p>
-
-        <p>
-            Score: <span id="score">0</span>
-        </p>
-
-    </div>
-
-    <footer class="developer-credit">
-        Developed by Keerthika Akkinpally
-    </footer>
-
-    <script src="script.js?v=4"></script>
-    <script>
-     if ("serviceWorker" in navigator) {
-          window.addEventListener("load", () => {
+<div class="game-container" id="gameContainer" hidden>
+    <h1>🎯 Number Guessing Game</h1>
+    <p>Guess the secret number!</p>
+    <h3>Select Difficulty</h3>
+    <select id="difficulty">
+        <option value="easy">Easy (1-10)</option>
+        <option value="medium">Medium (1-50)</option>
+        <option value="hard">Hard (1-100)</option>
+    </select>
+    <br><br>
+    <input type="number" id="guessInput" placeholder="Enter your guess">
+    <button id="guessButton">Submit Guess</button>
+    <button id="restartButton" hidden>Play Again</button>
+    <p id="message">Good luck!</p>
+    <p>Attempts: <span id="attempts">0</span></p>
+    <p>Score: <span id="score">0</span></p>
+</div>
+<footer class="developer-credit">Developed by Keerthika Akkinpally</footer>
+<script src="script.js?v=5"></script>
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
         navigator.serviceWorker.register("./service-worker.js")
             .then(() => console.log("Offline support enabled!"))
             .catch(error => console.error("Service Worker error:", error));
-             });
-              }
+    });
+}
 </script>
-
 </body>
 </html>
