@@ -15,8 +15,31 @@
 </head>
 
 <body>
+    <!-- LOGIN SCREEN -->
+<div class="login-container" id="loginContainer">
 
-    <div class="game-container">
+    <h1>🎯 Number Guessing Game</h1>
+
+    <h2>Welcome!</h2>
+
+    <p>Enter your username to continue.</p>
+
+    <input
+        type="text"
+        id="usernameInput"
+        placeholder="Enter your username"
+        maxlength="30"
+    >
+
+    <button id="registerButton">
+        Register & Play
+    </button>
+
+    <p id="loginMessage"></p>
+
+</div>
+
+    <div class="game-container" id="gameContainer" hidden>
 
         <h1>🎯 Number Guessing Game</h1>
 
@@ -42,9 +65,9 @@
             Submit Guess
         </button>
 
-        <button id="restartButton" onclick="startGame()" hidden>
+        <button id="restartButton" hidden>
             Play Again
-        </button>
+          </button>
 
         <p id="message">Good luck!</p>
 
@@ -58,7 +81,7 @@
 
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=4"></script>
     <script>
      if ("serviceWorker" in navigator) {
           window.addEventListener("load", () => {

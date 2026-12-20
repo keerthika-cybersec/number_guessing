@@ -1,6 +1,20 @@
 
-// OFFLINE NUMBER GUESSING GAME
+// ============================================
+// NUMBER GUESSING GAME
+// Frontend: HTML + CSS + JavaScript
+// Storage: localStorage
+// Mode: Fully Offline
+// ============================================
 
+
+// 1. HTML ELEMENTS
+
+const loginContainer = document.getElementById("loginContainer");
+const usernameInput = document.getElementById("usernameInput");
+const registerButton = document.getElementById("registerButton");
+const loginMessage = document.getElementById("loginMessage");
+
+const gameContainer = document.getElementById("gameContainer");
 const difficulty = document.getElementById("difficulty");
 const guessInput = document.getElementById("guessInput");
 const guessButton = document.getElementById("guessButton");
@@ -10,122 +24,333 @@ const message = document.getElementById("message");
 const attemptsDisplay = document.getElementById("attempts");
 const scoreDisplay = document.getElementById("score");
 
-// Difficulty settings
-const levels = {
-    easy: { max: 10, attempts: 5, points: 10 },
-    medium: { max: 50, attempts: 7, points: 20 },
-    hard: { max: 100, attempts: 10, points: 30 }
-};
 
-// Game variables
-let secretNumber;
-let remainingAttempts;
-let gameOver = false;
-let totalScore = Number(localStorage.getItem("totalScore")) || 0;
+// 2. GAME VARIABLES
 
-// Start game
+let username = localStorage.getItem("username");
+
+let maxNumber = 10;
+let maxAttempts = 5;
+let attemptsLeft = 0;
+
+let secretNumber = 0;
+let gameOver = true;
+let roundScore = 0;
+
+
+// 3. LOCAL STORAGE HELPERS
+
+function getTotalScore() {
+    return Number(localStorage.getItem("total_score")) || 0;
+}
+
+function saveTotalScore(score) {
+    localStorage.setItem("total_score", score);
+}
+
+function getHistory() {
+    return JSON.parse(localStorage.getItem("game_history")) || [];
+}
+
+function saveGame(result) {
+
+    const history = getHistory();
+
+    history.push({
+        username: username,
+        difficulty: difficulty.value,
+        secretNumber: secretNumber,
+        attemptsUsed: maxAttempts - attemptsLeft,
+        result: result,
+        score: roundScore,
+        date: new Date().toLocaleString()
+    });
+
+    localStorage.setItem("game_history", JSON.stringify(history));
+}
+
+
+// 4. REGISTER PLAYER
+
+function registerPlayer() {
+
+    const enteredUsername = usernameInput.value.trim();
+
+    if (!enteredUsername) {
+        loginMessage.textContent = "Please enter a username!";
+        return;
+    }
+
+    username = enteredUsername;
+
+    localStorage.setItem("username", username);
+
+    showGame();
+
+    startGame();
+}
+
+
+// 5. SHOW GAME SCREEN
+
+function showGame() {
+
+    loginContainer.hidden = true;
+    gameContainer.hidden = false;
+
+    message.textContent = `Welcome, ${username}! 🎯`;
+}
+
+
+// 6. LOGOUT PLAYER
+
+function logoutPlayer() {
+
+    localStorage.removeItem("username");
+
+    username = null;
+    gameOver = true;
+
+    gameContainer.hidden = true;
+    loginContainer.hidden = false;
+
+    usernameInput.value = "";
+    loginMessage.textContent = "Please enter your username.";
+}
+
+
+// 7. CHECK REMEMBERED PLAYER
+
+function checkRememberedPlayer() {
+
+    if (username) {
+
+        showGame();
+        startGame();
+
+    } else {
+
+        loginContainer.hidden = false;
+        gameContainer.hidden = true;
+
+    }
+}
+
+
+// 8. START GAME
+
 function startGame() {
-    const level = levels[difficulty.value];
 
-    secretNumber = Math.floor(Math.random() * level.max) + 1;
-    remainingAttempts = level.attempts;
+    if (!username) {
+        message.textContent = "Please register first!";
+        return;
+    }
+
+    const selectedDifficulty = difficulty.value;
+
+    // Set difficulty
+
+    if (selectedDifficulty === "easy") {
+
+        maxNumber = 10;
+        maxAttempts = 5;
+
+    } else if (selectedDifficulty === "medium") {
+
+        maxNumber = 50;
+        maxAttempts = 7;
+
+    } else if (selectedDifficulty === "hard") {
+
+        maxNumber = 100;
+        maxAttempts = 10;
+
+    }
+
+    // Generate secret number
+
+    secretNumber = Math.floor(Math.random() * maxNumber) + 1;
+
+    // Reset game variables
+
+    attemptsLeft = maxAttempts;
     gameOver = false;
+    roundScore = 0;
+
+    // Update screen
+
+    attemptsDisplay.textContent = attemptsLeft;
+    scoreDisplay.textContent = getTotalScore();
 
     message.textContent =
-        `Guess a number between 1 and ${level.max}!`;
-
-    attemptsDisplay.textContent = remainingAttempts;
-    scoreDisplay.textContent = totalScore;
+        `Guess a number between 1 and ${maxNumber}!`;
 
     guessInput.value = "";
     guessInput.min = 1;
-    guessInput.max = level.max;
-    guessInput.disabled = false;
+    guessInput.max = maxNumber;
 
+    guessInput.disabled = false;
     guessButton.disabled = false;
+
     restartButton.hidden = true;
+
+    guessInput.focus();
 }
 
-// Check guess
+
+// 9. CHECK GUESS
+
 function checkGuess() {
-    if (gameOver) return;
+
+    if (gameOver) {
+        return;
+    }
 
     const value = guessInput.value.trim();
 
     if (value === "") {
+
         message.textContent = "Please enter a number!";
         return;
+
     }
 
     const guess = Number(value);
-    const level = levels[difficulty.value];
 
-    if (!Number.isInteger(guess) || guess < 1 || guess > level.max) {
+    // Validate input
+
+    if (
+        !Number.isInteger(guess) ||
+        guess < 1 ||
+        guess > maxNumber
+    ) {
+
         message.textContent =
-            `Enter a whole number between 1 and ${level.max}!`;
+            `Enter a whole number between 1 and ${maxNumber}!`;
+
         return;
+
     }
 
-    remainingAttempts--;
+    // Reduce attempts
 
-    attemptsDisplay.textContent = remainingAttempts;
+    attemptsLeft--;
+
+    attemptsDisplay.textContent = attemptsLeft;
+
+    // PLAYER WINS
 
     if (guess === secretNumber) {
-        const earnedPoints =
-            level.points + (remainingAttempts * 2);
 
-        totalScore += earnedPoints;
+        const basePoints = {
+            easy: 10,
+            medium: 20,
+            hard: 30
+        };
 
-        localStorage.setItem("totalScore", totalScore);
+        roundScore =
+            basePoints[difficulty.value] + (attemptsLeft * 2);
+
+        const totalScore = getTotalScore() + roundScore;
+
+        saveTotalScore(totalScore);
 
         scoreDisplay.textContent = totalScore;
 
         message.textContent =
-            `🎉 Correct! You earned ${earnedPoints} points!`;
+            `🎉 YOU WON! 🏆 The number was ${secretNumber}. ` +
+            `You earned ${roundScore} points!`;
+
+        saveGame("won");
 
         endGame();
 
-    } else if (remainingAttempts === 0) {
-        message.textContent =
-            `😢 Game over! The number was ${secretNumber}.`;
-
-        endGame();
-
-    } else if (guess < secretNumber) {
-        message.textContent = "Too low! Try a higher number.";
-    } else {
-        message.textContent = "Too high! Try a lower number.";
     }
 
-    guessInput.value = "";
+    // PLAYER GUESSES TOO LOW
+
+    else if (guess < secretNumber && attemptsLeft > 0) {
+
+        message.textContent = "📉 Too low! Try a higher number.";
+
+    }
+
+    // PLAYER GUESSES TOO HIGH
+
+    else if (guess > secretNumber && attemptsLeft > 0) {
+
+        message.textContent = "📈 Too high! Try a lower number.";
+
+    }
+
+    // PLAYER LOSES
+
+    if (guess !== secretNumber && attemptsLeft === 0) {
+
+        roundScore = 0;
+
+        message.textContent =
+            `😢 GAME OVER! The correct number was ${secretNumber}.`;
+
+        saveGame("lost");
+
+        endGame();
+
+    }
+
+    // Prepare next guess
 
     if (!gameOver) {
+
+        guessInput.value = "";
         guessInput.focus();
+
     }
+
 }
 
-// End game
+
+// 10. END GAME
+
 function endGame() {
+
     gameOver = true;
+
     guessInput.disabled = true;
     guessButton.disabled = true;
+
     restartButton.hidden = false;
+
 }
 
-// Button events
+
+// 11. BUTTON EVENTS
+
+registerButton.addEventListener("click", registerPlayer);
+
 guessButton.addEventListener("click", checkGuess);
 
 restartButton.addEventListener("click", startGame);
 
 difficulty.addEventListener("change", startGame);
 
-// Press Enter to guess
 guessInput.addEventListener("keydown", function(event) {
+
     if (event.key === "Enter") {
         checkGuess();
     }
+
 });
 
-// Display saved score and start
-scoreDisplay.textContent = totalScore;
-startGame();
+usernameInput.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        registerPlayer();
+    }
+
+});
+
+
+// 12. INITIALIZE GAME
+
+checkRememberedPlayer();

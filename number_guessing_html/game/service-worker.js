@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "number-guessing-v2";
+const CACHE_NAME = "number-guessing-v3";
 
 const FILES_TO_CACHE = [
     "./",
