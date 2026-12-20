@@ -25,10 +25,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Upload game files
+      - name: Prepare website root
+        run: |
+          mkdir -p _site
+          cp -R number_guessing_html/game/. _site/
+
+      - name: Upload website files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: number_guessing_html/game
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
