@@ -59,6 +59,6 @@ This project helped me learn:
 - User input validation
 - Git and GitHub workflow
 
-## Author
+## Developer
 
-Keerthika Akkeinpally
+Developed by **Keerthika Akkinpally**
