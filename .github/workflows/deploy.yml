@@ -1,4 +1,5 @@
 name: Deploy Number Guessing Game
+# Trigger a fresh deployment after selecting GitHub Actions in Pages settings
 
 on:
   push:
