@@ -61,4 +61,4 @@ This project helped me learn:
 
 ## Developer
 
-Developed by **Keerthika Akkinpally**
+Developed by **Keerthika Akkinepally**
