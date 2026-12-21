@@ -1,10 +1,10 @@
-const CACHE_NAME = "number-guessing-v5";
+const CACHE_NAME = "number-guessing-v6";
 
 const FILES_TO_CACHE = [
     "./",
     "./index.html",
-    "./style.css",
-    "./script.js?v=5",
+    "./style.css?v=6",
+    "./script.js?v=6",
     "./manifest.json",
     "./icons/icon-192.png",
     "./icons/icon-512.png"
