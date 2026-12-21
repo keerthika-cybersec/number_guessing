@@ -1,47 +1,65 @@
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    min-height: 100%;
+}
+
 body {
     font-family: Arial, sans-serif;
     background: #000000;
     min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    padding: 24px 16px;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 18px;
 }
 
+.login-container,
 .game-container {
     background: #1a1a1a;
-    width: 90%;
-    max-width: 420px;
-    padding: 35px;
+    width: min(100%, 420px);
+    margin: auto;
+    padding: 30px 24px;
     border: 2px solid #ff0000;
     border-radius: 18px;
     text-align: center;
     box-shadow: 0 0 25px rgba(255, 0, 0, 0.4);
 }
 
+[hidden] {
+    display: none !important;
+}
+
 h1 {
     color: #ff0000;
     margin-bottom: 15px;
+    line-height: 1.25;
 }
 
+h2,
 h3 {
     color: white;
-    margin-top: 20px;
+    margin-top: 16px;
 }
 
 p {
     color: white;
     margin: 15px 0;
+    line-height: 1.45;
 }
 
-select, input {
+select,
+input {
     width: 100%;
+    min-width: 0;
     padding: 12px;
     margin-top: 10px;
     background: #000000;
@@ -62,7 +80,7 @@ button {
     font-size: 16px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.3s;
+    transition: background 0.3s, box-shadow 0.3s;
 }
 
 button:hover {
@@ -70,7 +88,53 @@ button:hover {
     box-shadow: 0 0 15px red;
 }
 
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.install-button {
+    width: min(100%, 420px);
+    margin: 0 auto;
+    background: #222222;
+    border: 1px solid #ff3333;
+}
+
+.install-message {
+    width: min(100%, 420px);
+    margin: 0 auto;
+    text-align: center;
+    color: #ffcccc;
+    font-size: 14px;
+}
+
+.developer-credit {
+    width: 100%;
+    color: #aaaaaa;
+    text-align: center;
+    font-size: 13px;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
 #message {
     color: #ff3333;
     font-weight: bold;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 20px 14px;
+        gap: 14px;
+    }
+
+    .login-container,
+    .game-container {
+        padding: 26px 18px;
+        border-radius: 16px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
 }
