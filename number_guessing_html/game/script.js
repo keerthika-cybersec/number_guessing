@@ -354,3 +354,55 @@ usernameInput.addEventListener("keydown", function(event) {
 // 12. INITIALIZE GAME
 
 checkRememberedPlayer();
+
+
+// 13. PROGRESSIVE WEB APP INSTALLATION
+const installButton = document.getElementById("installButton");
+const installMessage = document.getElementById("installMessage");
+let installPrompt = null;
+
+const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+const isInStandaloneMode =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+
+if (isInStandaloneMode) {
+    installButton.hidden = true;
+} else if (isIOS) {
+    installButton.hidden = false;
+    installButton.addEventListener("click", () => {
+        installMessage.textContent =
+            "To install: tap Share in Safari, then choose 'Add to Home Screen'.";
+    });
+}
+
+window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
+    installButton.hidden = false;
+});
+
+installButton.addEventListener("click", async () => {
+    if (!installPrompt) {
+        if (!isIOS) {
+            installMessage.textContent =
+                "To install, open your browser menu and choose 'Install app' or 'Add to Home screen'.";
+        }
+        return;
+    }
+
+    installPrompt.prompt();
+    const choice = await installPrompt.userChoice;
+
+    installMessage.textContent = choice.outcome === "accepted"
+        ? "Installing Number Guessing Game..."
+        : "Installation cancelled. You can install it later.";
+
+    installPrompt = null;
+    installButton.hidden = true;
+});
+
+window.addEventListener("appinstalled", () => {
+    installButton.hidden = true;
+    installMessage.textContent = "Number Guessing Game installed successfully!";
+});
