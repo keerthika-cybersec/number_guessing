@@ -7,7 +7,7 @@
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#ff3333">
     <title>Number Guessing Game</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <div class="login-container" id="loginContainer">
@@ -35,8 +35,10 @@
     <p>Attempts: <span id="attempts">0</span></p>
     <p>Score: <span id="score">0</span></p>
 </div>
+<button id="installButton" class="install-button" type="button" hidden>📲 Install App</button>
+<p id="installMessage" class="install-message" role="status" aria-live="polite"></p>
 <footer class="developer-credit">Developed by Keerthika Akkinpally</footer>
-<script src="script.js?v=5"></script>
+<script src="script.js?v=6"></script>
 <script>
 if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
